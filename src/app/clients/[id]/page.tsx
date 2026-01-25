@@ -8,6 +8,7 @@ import Header from '@/components/Header'
 import ClientForm from '@/components/ClientForm'
 import DocumentList from '@/components/DocumentList'
 import FileUpload from '@/components/FileUpload'
+import EditableNotes from '@/components/EditableNotes'
 import {
   ArrowLeft,
   MapPin,
@@ -16,7 +17,6 @@ import {
   Pencil,
   Trash2,
   Loader2,
-  StickyNote,
   FileText,
   X,
 } from 'lucide-react'
@@ -243,18 +243,12 @@ export default function ClientDetailPage() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Notes Section */}
-          <div className="bg-card-bg rounded-xl border border-border p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <StickyNote className="w-5 h-5 text-primary" />
-              <h2 className="text-lg font-semibold text-foreground">Notities</h2>
-            </div>
-            {client.notes ? (
-              <p className="text-foreground whitespace-pre-wrap">{client.notes}</p>
-            ) : (
-              <p className="text-muted italic">Geen notities toegevoegd</p>
-            )}
-          </div>
+          {/* Notes Section - Inline Editable */}
+          <EditableNotes
+            clientId={clientId}
+            initialNotes={client.notes}
+            onUpdate={(notes) => setClient((prev) => (prev ? { ...prev, notes } : null))}
+          />
 
           {/* Documents Section */}
           <div className="bg-card-bg rounded-xl border border-border p-6">

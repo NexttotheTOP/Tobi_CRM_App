@@ -29,10 +29,20 @@ export default function FileUpload({ clientId, onUploaded }: FileUploadProps) {
     { value: 'photo', label: 'Foto', icon: <Image className="w-4 h-4" /> },
   ]
 
+  // Auto-detect if file is an image
+  const isImageFile = (fileName: string): boolean => {
+    const imageExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.heic', '.heif']
+    const lowerName = fileName.toLowerCase()
+    return imageExtensions.some((ext) => lowerName.endsWith(ext))
+  }
+
   const handleUpload = async (file: File) => {
     if (!file) return
 
     setUploading(true)
+
+    // Auto-detect type: if it's an image file, use 'photo' regardless of selected type
+    const effectiveType: DocumentType = isImageFile(file.name) ? 'photo' : selectedType
 
     try {
       // Generate unique file path
@@ -56,7 +66,7 @@ export default function FileUpload({ clientId, onUploaded }: FileUploadProps) {
         .insert([
           {
             client_id: clientId,
-            type: selectedType,
+            type: effectiveType,
             file_name: file.name,
             file_path: fileName,
           },
